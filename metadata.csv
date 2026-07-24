@@ -1,0 +1,8 @@
+image_id,lesion_id,dx,dx_type,age,sex,localization
+ISIC_0027419,HAM_0000001,mel,histopathology,60,male,back
+ISIC_0025030,HAM_0000002,nv,follow_up,45,female,leg
+ISIC_0024306,HAM_0000003,akiec,histopathology,75,male,face
+ISIC_0024329,HAM_0000004,bcc,histopathology,55,female,upper extremity
+ISIC_0024372,HAM_0000005,bkl,consensus,65,male,trunk
+ISIC_0024418,HAM_0000006,df,consensus,30,female,lower extremity
+ISIC_0024452,HAM_0000007,vasc,consensus,40,male,abdomen

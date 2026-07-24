@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SKIN LESION</string>
+    <string name="title_activity_main">SKIN LESION</string>
+    <string name="package_name">com.skinlesion.app</string>
+    <string name="custom_url_scheme">com.skinlesion.app</string>
+</resources>

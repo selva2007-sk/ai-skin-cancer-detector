@@ -1,0 +1,495 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bg-color: #eaf2ff;
+  --card-bg: #ffffff;
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+  --accent-color: #6366F1;
+  --font-weight-heading: 700;
+  --font-weight-subheading: 600;
+  --font-weight-body: 400;
+  --line-height-body: 1.6;
+  --line-height-heading: 1.2;
+  --letter-spacing-heading: -0.01em;
+  --letter-spacing-body: 0.005em;
+  --safe-area-inset-top: env(safe-area-inset-top, 0px);
+  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-inset-left: env(safe-area-inset-left, 0px);
+  --safe-area-inset-right: env(safe-area-inset-right, 0px);
+}
+ 
+@supports (padding: constant(safe-area-inset-top)) {
+  :root {
+    --safe-area-inset-top: constant(safe-area-inset-top);
+    --safe-area-inset-bottom: constant(safe-area-inset-bottom);
+    --safe-area-inset-left: constant(safe-area-inset-left);
+    --safe-area-inset-right: constant(safe-area-inset-right);
+  }
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@layer base {
+  html {
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+    font-variation-settings: "opsz" 32;
+  }
+
+  body {
+    font-weight: var(--font-weight-body);
+    line-height: var(--line-height-body);
+    letter-spacing: var(--letter-spacing-body);
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: var(--font-weight-heading);
+    line-height: var(--line-height-heading);
+    letter-spacing: var(--letter-spacing-heading);
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-weight: var(--font-weight-subheading);
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+  }
+
+  p,
+  li,
+  span {
+    font-weight: var(--font-weight-body);
+  }
+
+  label {
+    font-weight: var(--font-weight-subheading);
+  }
+}
+
+.safe-area-top {
+  padding-top: var(--safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: var(--safe-area-inset-bottom);
+}
+
+.safe-area-inline {
+  padding-left: var(--safe-area-inset-left);
+  padding-right: var(--safe-area-inset-right);
+}
+
+.phone-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+.medical-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(99, 102, 241, 0.05) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.scanning-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #6366F1, transparent);
+  box-shadow: 0 0 15px #38bdf8;
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+.animate-scan {
+  animation: scan 10s linear infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* SKIN LESION loading screen */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 45%, #e9f3ff 100%);
+  transition: opacity 0.35s ease;
+}
+
+.loading-screen::before,
+.loading-screen::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(10, 132, 255, 0.18) 0%, rgba(0, 194, 255, 0) 70%);
+  filter: blur(10px);
+  opacity: 0.7;
+  animation: backgroundDrift 10s ease-in-out infinite;
+}
+
+.loading-screen::before {
+  top: -80px;
+  left: -60px;
+}
+
+.loading-screen::after {
+  bottom: -120px;
+  right: -80px;
+  animation-delay: 2.5s;
+}
+
+.loading-fade-in {
+  opacity: 1;
+}
+
+.loading-fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-frame {
+  width: 100%;
+  max-width: 430px;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.loading-card {
+  width: 100%;
+  max-width: 320px;
+  padding: 28px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 22px 60px rgba(10, 132, 255, 0.15);
+  text-align: center;
+  backdrop-filter: blur(18px);
+  animation: cardFloat 3.6s ease-in-out infinite;
+}
+
+.scanner-stack {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto 22px;
+}
+
+.scanner-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(10, 132, 255, 0.25);
+  box-shadow: 0 0 20px rgba(0, 194, 255, 0.2);
+  animation: ringSpin 12s linear infinite;
+}
+
+.scanner-ring.ring-inner {
+  inset: 14px;
+  border-color: rgba(0, 194, 255, 0.5);
+  animation: ringSpinReverse 9s linear infinite;
+}
+
+.scanner-core {
+  position: absolute;
+  inset: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(230, 245, 255, 0.9) 65%, rgba(200, 235, 255, 0.85) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(10, 132, 255, 0.25);
+  animation: corePulse 2.8s ease-in-out infinite;
+}
+
+.scanner-core img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 12px rgba(0, 194, 255, 0.55));
+}
+
+.scanner-sweep {
+  position: absolute;
+  inset: -45%;
+  background: conic-gradient(from 90deg, rgba(10, 132, 255, 0) 0deg, rgba(0, 194, 255, 0.35) 120deg, rgba(10, 132, 255, 0) 240deg);
+  animation: sweepSpin 2.6s linear infinite;
+}
+
+.scanner-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.scanner-particles .particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00c2ff;
+  box-shadow: 0 0 10px rgba(0, 194, 255, 0.7);
+  opacity: 0.65;
+  animation: particleFloat 4.5s ease-in-out infinite;
+}
+
+.scanner-particles .particle:nth-child(1) {
+  top: 12%;
+  left: 18%;
+  animation-delay: 0s;
+}
+
+.scanner-particles .particle:nth-child(2) {
+  top: 28%;
+  right: 16%;
+  animation-delay: 0.6s;
+}
+
+.scanner-particles .particle:nth-child(3) {
+  bottom: 18%;
+  left: 22%;
+  animation-delay: 1.2s;
+}
+
+.scanner-particles .particle:nth-child(4) {
+  bottom: 22%;
+  right: 20%;
+  animation-delay: 1.8s;
+}
+
+.scanner-particles .particle:nth-child(5) {
+  top: 50%;
+  left: 5%;
+  animation-delay: 2.4s;
+}
+
+.scanner-particles .particle:nth-child(6) {
+  top: 62%;
+  right: 6%;
+  animation-delay: 3s;
+}
+
+.pulse-wave {
+  margin: 0 auto 18px;
+  width: 220px;
+}
+
+.pulse-wave svg {
+  width: 100%;
+  height: 40px;
+}
+
+.pulse-wave path {
+  fill: none;
+  stroke: #0a84ff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+  animation: pulseStroke 2.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 6px rgba(10, 132, 255, 0.6));
+}
+
+.loading-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.loading-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0a2540;
+  letter-spacing: -0.01em;
+}
+
+.loading-status {
+  font-size: 13px;
+  color: #3b5b75;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.loading-progress {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(10, 132, 255, 0.12);
+  overflow: hidden;
+}
+
+.loading-progress span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 132, 255, 0.2), rgba(0, 194, 255, 0.9), rgba(10, 132, 255, 0.2));
+  border-radius: 999px;
+  animation: progressFlow 2.6s ease-in-out infinite;
+}
+
+@keyframes ringSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sweepSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes particleFloat {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(0, -10px) scale(1.15);
+    opacity: 0.9;
+  }
+}
+
+@keyframes pulseStroke {
+  0% {
+    stroke-dashoffset: 220;
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.3;
+  }
+}
+
+@keyframes progressFlow {
+  0% {
+    transform: translateX(-60%);
+  }
+  50% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(60%);
+  }
+}
+
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes backgroundDrift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(20px, -25px);
+  }
+}
+
+@keyframes corePulse {
+  0%,
+  100% {
+    box-shadow: 0 0 25px rgba(10, 132, 255, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 194, 255, 0.4);
+  }
+}
+
+@media (min-width: 640px) {
+  .loading-frame {
+    min-height: 90vh;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 32px 90px rgba(10, 132, 255, 0.2);
+  }
+}
